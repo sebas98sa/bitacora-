@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Evidencia: GA11-220501098-AA1-EV04 - Bitácora de Procesos</title>
+  <!-- Chosen Palette: SENA Institucional -->
+  <!-- Application Structure Plan: Se reutiliza la estructura de "landing page" (SPA) de evidencias anteriores. Esta página cumple con los requisitos de un documento formal (Portada, Introducción, Conclusiones) y presenta como artefacto central la "Bitácora de Procesos Documentales". La navegación (sticky nav) permite el acceso rápido a estas secciones. -->
+  <!-- Visualization & Content Choices:
+      - Portada, Navegación, Introducción, Conclusiones: Se adaptan los textos para enfocarse en la importancia de la "Bitácora" como instrumento de calidad.
+      - Bitácora de Procesos (Lecciones Aprendidas): Esta es la sección principal. Utiliza "cards" (instrument-card) para documentar cronológicamente los hallazgos, defectos, soluciones y buenas prácticas seleccionadas durante el desarrollo del proyecto (ej. Errores de BD, refactorización a DTOs, errores de React Hooks, problemas de despliegue). Se incluyen placeholders para evidencias gráficas (imágenes). Goal: Informar (Evidencia documental).
+  -->
+  <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+  <!-- Carga de Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Carga de Fuente (Inter) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --sena-green: #39A900;
+      --sena-dark: #00304D;
+    }
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f4f6f8;
+    }
+    .nav-link.active {
+      background-color: var(--sena-green);
+      color: white;
+      font-weight: 600;
+    }
+    .bitacora-card {
+      background-color: white;
+      border-radius: 0.75rem;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+      padding: 1.5rem;
+      border-left: 4px solid var(--sena-dark); /* Borde oscuro para diferenciar de "instrumentos" */
+    }
+    .bitacora-card h3 {
+      color: var(--sena-dark);
+      font-weight: 700;
+      font-size: 1.25rem;
+      margin-bottom: 0.5rem;
+    }
+    .bitacora-card .tag {
+      display: inline-block;
+      background-color: #e0e7ff; /* Color índigo claro */
+      color: #3730a3; /* Color índigo oscuro */
+      border-radius: 9999px; /* rounded-full */
+      padding: 0.25rem 0.75rem; /* px-3 py-1 */
+      font-size: 0.75rem; /* text-xs */
+      font-weight: 600; /* font-semibold */
+      margin-right: 0.5rem;
+      margin-bottom: 0.75rem;
+    }
+    .main-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+    section {
+      padding-top: 5rem;
+      padding-bottom: 2rem;
+    }
+  </style>
+</head>
+<body class="bg-gray-100 text-gray-800">
+
+<!-- Barra de Navegación Fija -->
+<nav class="fixed top-0 left-0 right-0 bg-white shadow-md z-50">
+  <div class="main-container flex justify-between items-center h-16">
+    <div class="flex items-center space-x-2">
+      <span class="w-10 h-10 bg-[--sena-green] rounded-full flex items-center justify-center text-white font-bold text-sm">S</span>
+      <span class="font-bold text-lg text-[--sena-dark]">Bitácora de Procesos (EV04)</span>
+    </div>
+    <div class="hidden md:flex space-x-1">
+      <a href="#inicio" class="nav-link px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:bg-gray-200">Inicio</a>
+      <a href="#introduccion" class="nav-link px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:bg-gray-200">Introducción</a>
+      <a href="#bitacora" class="nav-link px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:bg-gray-200">Bitácora</a>
+      <a href="#conclusiones" class="nav-link px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:bg-gray-200">Conclusiones</a>
+    </div>
+  </div>
+</nav>
+
+<!-- Contenido Principal -->
+<main class="main-container">
+
+  <!-- Sección 1: Portada (Inicio) -->
+  <section id="inicio" class="min-h-screen flex items-center justify-center text-center">
+    <div class="w-full">
+      <div class="bg-white p-8 rounded-lg shadow-xl">
+        <span class="text-sm font-semibold text-[--sena-green] tracking-widest uppercase">Evidencia de Producto</span>
+        <h1 class="text-3xl md:text-5xl font-bold text-[--sena-dark] mt-4 mb-2">GA11-220501098-AA1-EV04</h1>
+        <p class="text-xl md:text-2xl text-gray-600 mb-8">Bitácoras con los procesos documentados</p>
+
+        <div class="text-left w-full max-w-md mx-auto space-y-2 text-gray-700">
+          <p><strong>Aprendiz:</strong> sebastian sanchez ortiz</p>
+          <p><strong>Instructor:</strong> julian loaiza</p>
+          <p><strong>Programa:</strong> Análisis y Desarrollo de Software (ADSO)</p>
+          <p><strong>Centro:</strong> Centro de Tecnología de la Manufactura Avanzada</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sección 2: Introducción -->
+  <section id="introduccion">
+    <h2 class="text-3xl font-bold text-[--sena-dark] mb-6 border-l-4 border-[--sena-green] pl-4">Introducción</h2>
+    <div class="bg-white p-6 rounded-lg shadow space-y-4 text-lg text-gray-700 leading-relaxed">
+      <p>La bitácora de desarrollo es un instrumento de calidad fundamental en la ingeniería de software. A diferencia de un informe final, la bitácora es un **documento vivo**; un registro cronológico donde se documentan observaciones, ideas, datos, obstáculos, decisiones de diseño y avances del proyecto.</p>
+      <p>En el contexto del proyecto "SistemaFacturacionPQRS1", esta bitácora ha sido esencial para documentar los procesos documentales y aplicar las buenas prácticas de calidad seleccionadas. Sirve como una "caja negra" del desarrollo, permitiendo rastrear por qué se tomó una decisión (ej. refactorizar a DTOs) y qué problemas surgieron (ej. errores de conexión a BD, conflictos de tipos).</p>
+      <p>Esta evidencia presenta la bitácora de procesos documentados, cumpliendo con los requisitos de la actividad de aprendizaje y demostrando un enfoque disciplinado hacia la calidad del software.</p>
+    </div>
+  </section>
+
+  <!-- Sección 3: Bitácora de Procesos y Lecciones Aprendidas -->
+  <section id="bitacora">
+    <h2 class="text-3xl font-bold text-[--sena-dark] mb-6 border-l-4 border-[--sena-green] pl-4">Bitácora de Procesos Documentados</h2>
+    <p class="text-lg text-gray-700 mb-8">Registro cronológico (simulado) de hallazgos, defectos, decisiones y lecciones aprendidas durante el ciclo de desarrollo del proyecto.</p>
+
+    <div class="space-y-6">
+      <!-- Entrada 1 -->
+      <div class="bitacora-card">
+        <h3 class="flex justify-between items-center">
+          <span>Lección 1: Configuración de Entorno (Backend)</span>
+          <span class="text-sm font-medium text-gray-500">Fecha: 24/10/2025</span>
+        </h3>
+        <div class="mb-3">
+          <span class="tag">Backend</span>
+          <span class="tag">MySQL</span>
+          <span class="tag">Configuración</span>
+        </div>
+        <p class="text-gray-700"><strong>Proceso:</strong> Migración de la base de datos en memoria (H2) a una base de datos persistente (MySQL 8).</p>
+        <p class="text-gray-700"><strong>Hallazgo/Defecto:</strong> Al intentar iniciar Spring Boot, la aplicación falló. El log mostró el error: `java.sql.SQLNonTransientConnectionException: Public Key Retrieval is not allowed`.</p>
+        <p class="text-gray-700"><strong>Lección Aprendida (Buena Práctica):</strong> La configuración de los conectores (JDBC) es tan importante como el código. La solución (añadir `allowPublicKeyRetrieval=true` a la URL de conexión en `application.properties`) fue un ajuste de configuración, no de lógica, que requirió investigación documental específica del driver de MySQL 8.</p>
+
+        <div class="mt-4 pt-4 border-t border-gray-200">
+          <p class="text-xs font-semibold text-gray-600 mb-2 uppercase tracking-wider">Evidencia Gráfica (Placeholder)</p>
+          <img src="https://i.postimg.cc/qvKdjG9m/2.png"
+               alt="Evidencia Lección 1"
+               class="w-full rounded-md border border-gray-300 shadow-sm">
+        </div>
+      </div>
+
+      <!-- Entrada 2 -->
+      <div class="bitacora-card">
+        <h3 class="flex justify-between items-center">
+          <span>Lección 2: Sincronización de Capas (Full-Stack)</span>
+          <span class="text-sm font-medium text-gray-500">Fecha: 24/10/2025</span>
+        </h3>
+        <div class="mb-3">
+          <span class="tag">Full-Stack</span>
+          <span class="tag">Refactorización</span>
+          <span class="tag">DTOs</span>
+        </div>
+        <p class="text-gray-700"><strong>Proceso:</strong> Refactorización del módulo de Usuarios para aplicar la buena práctica de usar DTOs (Data Transfer Objects) y proteger la entidad.</p>
+        <p class="text-gray-700">**Hallazgo/Defecto:** Múltiples errores de compilación en `UsuarioController` del tipo `java: incompatible types: java.util.List<com.cedeunion.backend.model.Usuario> cannot be converted to java.util.List<com.cedeunion.backend.dto.UsuarioResponse>`. </p>
+        <p class="text-gray-700">**Lección Aprendida (Buena Práctica):** Los DTOs son el "contrato" entre frontend y backend. Refactorizar el `Controller` para usar DTOs exige refactorizar *inmediatamente* el `Service` para que realice el mapeo (traducción) entre la Entidad (`Usuario`) y los DTOs (`UsuarioRequest`/`UsuarioResponse`). La lógica de mapeo es responsabilidad del Servicio.</p>
+
+        <div class="mt-4 pt-4 border-t border-gray-200">
+          <p class="text-xs font-semibold text-gray-600 mb-2 uppercase tracking-wider">Evidencia Gráfica (Placeholder)</p>
+          <img src="https://i.postimg.cc/hPfn7nMS/1.png"
+               alt="Evidencia Lección 2"
+               class="w-full rounded-md border border-gray-300 shadow-sm">
+        </div>
+      </div>
+
+      <!-- Entrada 3 -->
+      <div class="bitacora-card">
+        <h3 class="flex justify-between items-center">
+          <span>Lección 3: Contexto de Hooks (Frontend)</span>
+          <span class="text-sm font-medium text-gray-500">Fecha: 25/10/2025</span>
+        </h3>
+        <div class="mb-3">
+          <span class="tag">Frontend</span>
+          <span class="tag">React</span>
+          <span class="tag">React Router</span>
+        </div>
+        <p class="text-gray-700"><strong>Proceso:</strong> Implementación de la navegación en el `LoginForm` y `ClienteForm` usando el hook `useNavigate`.</p>
+        <p class="text-gray-700">**Hallazgo/Defecto:** Error crítico en runtime (la aplicación no renderizaba): `useNavigate() may be used only in the context of a <Router> component`.</p>
+        <p class="text-gray-700">**Lección Aprendida (Buena Práctica):** La calidad en React depende de la correcta composición de componentes. Hooks como `useNavigate` o `useParams` requieren un "Proveedor" (`<BrowserRouter>`) en un nivel superior del árbol de componentes. La solución fue asegurar que `App.js` envolviera todas las rutas en dicho proveedor.</p>
+
+        <div class="mt-4 pt-4 border-t border-gray-200">
+          <p class="text-xs font-semibold text-gray-600 mb-2 uppercase tracking-wider">Evidencia Gráfica (Placeholder)</p>
+          <img src="https://i.postimg.cc/6pCCwDkk/3.png"
+               alt="Evidencia Lección 3"
+               class="w-full rounded-md border border-gray-300 shadow-sm">
+        </div>
+      </div>
+
+      <!-- Entrada 4 -->
+      <div class="bitacora-card">
+        <h3 class="flex justify-between items-center">
+          <span>Lección 4: Manejo de Estado Asíncrono (Frontend/UX)</span>
+          <span class="text-sm font-medium text-gray-500">Fecha: 25/10/2025</span>
+        </h3>
+        <div class="mb-3">
+          <span class="tag">Frontend</span>
+          <span class="tag">Usabilidad (UX)</span>
+          <span class="tag">Calidad</span>
+        </div>
+        <p class="text-gray-700">**Proceso:** Prueba funcional de los formularios (Cliente, Producto, Configuración).</p>
+        <p class="text-gray-700">**Hallazgo/Defecto:** Al hacer clic en "Guardar", la interfaz no daba feedback inmediato. El usuario no sabía si la aplicación se había bloqueado o si la operación estaba en curso, llevando a clics duplicados.</p>
+        <p class="text-gray-700">**Lección Aprendida (Buena Práctica):** La calidad también es usabilidad (UX). Se seleccionó la buena práctica de proveer feedback visual inmediato. Se implementó un estado `loading` (con `useState`) para deshabilitar botones y mostrar un `CircularProgress` (spinner) durante las llamadas `fetch` asíncronas.</p>
+
+        <div class="mt-4 pt-4 border-t border-gray-200">
+          <p class="text-xs font-semibold text-gray-600 mb-2 uppercase tracking-wider">Evidencia Gráfica (Placeholder)</p>
+          <img src="https://i.postimg.cc/XqZyPhK1/4.png"
+               alt="Evidencia Lección 4"
+               class="w-full rounded-md border border-gray-300 shadow-sm">
+        </div>
+      </div>
+
+      <!-- Entrada 5 -->
+      <div class="bitacora-card">
+        <h3 class="flex justify-between items-center">
+          <span>Lección 5: Gestión de Puertos (Despliegue)</span>
+          <span class="text-sm font-medium text-gray-500">Fecha: 25/10/2025</span>
+        </h3>
+        <div class="mb-3">
+          <span class="tag">Backend</span>
+          <span class="tag">Despliegue</span>
+          <span class="tag">Docker</span>
+        </div>
+        <p class="text-gray-700">**Proceso:** Intento de inicio de la aplicación Spring Boot (local y en Docker).</p>
+        <p class="text-gray-700">**Hallazgo/Defecto:** Error crítico al arrancar: `Web server failed to start. Port 8080 was already in use.`</p>
+        <p class="text-gray-700">**Lección Aprendida (Proceso Documental):** Es crucial documentar los comandos de diagnóstico. Se usó `netstat -ano \| findstr ":8080"` para identificar el PID del proceso conflictivo, y `taskkill /PID <PID> /F` para liberarlo. Como alternativa, se documentó la buena práctica de cambiar el puerto en `application.properties` (ej. `server.port=8081`) para entornos de desarrollo congestionados.</p>
+
+        <div class="mt-4 pt-4 border-t border-gray-200">
+          <p class="text-xs font-semibold text-gray-600 mb-2 uppercase tracking-wider">Evidencia Gráfica (Placeholder)</p>
+          <img src="https://i.postimg.cc/8C0vbNMM/5.png"
+               alt="Evidencia Lección 5"
+               class="w-full rounded-md border border-gray-300 shadow-sm">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sección 4: Conclusiones -->
+  <section id="conclusiones">
+    <h2 class="text-3xl font-bold text-[--sena-dark] mb-6 border-l-4 border-[--sena-green] pl-4">Conclusiones</h2>
+    <div class="bg-white p-6 rounded-lg shadow space-y-4 text-lg text-gray-700 leading-relaxed">
+      <p>La creación y mantenimiento de una bitácora de procesos documentales es una buena práctica de calidad indispensable. En el proyecto "SistemaFacturacionPQRS1", esta bitácora ha sido fundamental para la gestión del conocimiento y la mejora continua.</p>
+      <ul class="list-disc list-inside ml-4 space-y-2">
+        <li>**Documentación de Buenas Prácticas:** La bitácora nos permitió registrar la selección y aplicación de buenas prácticas (DTOs, Inyección por Constructor, Feedback de UX) como respuesta directa a problemas (defectos) encontrados.</li>
+        <li>**Reducción de Curva de Aprendizaje:** Tal como lo indica la guía, esta bitácora reduce la curva de aprendizaje. Un nuevo desarrollador (o nosotros mismos en el futuro) puede consultar este documento para entender por qué la URL de MySQL tiene parámetros específicos (`allowPublicKeyRetrieval=true`) o por qué el servicio realiza mapeo de DTOs.</li>
+        <li>**Trazabilidad de Defectos:** Se documentó la trazabilidad desde el hallazgo de un defecto (ej. `incompatible types`) hasta su causa raíz (desincronización de capas) y su solución (refactorización del `UsuarioService`).</li>
+        <li>**Calidad como Proceso:** La bitácora demuestra que la calidad no es un estado final, sino un proceso continuo de registro, análisis y mejora disciplinada.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<!-- Footer -->
+<footer class="text-center p-6 mt-10 bg-gray-200 text-gray-600 text-sm">
+  <p>Evidencia GA11-220501098-AA1-EV04 · sebastian sanchez ortiz · ADSO</p>
+  <p>Servicio Nacional de Aprendizaje - SENA</p>
+</footer>
+
+<!-- Script de JavaScript para Navegación Activa -->
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-link');
+
+    const observerOptions = {
+      root: null,
+      rootMargin: '-100px 0px -50% 0px',
+      threshold: 0
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        const id = entry.target.getAttribute('id');
+        const navLink = document.querySelector(`.nav-link[href="#${id}"]`);
+
+        if (entry.isIntersecting) {
+          navLinks.forEach(link => {
+            link.classList.remove('active');
+          });
+          if (navLink) {
+            navLink.classList.add('active');
+          }
+        } else {
+          if (navLink) {
+            navLink.classList.remove('active');
+          }
+        }
+      });
+    }, observerOptions);
+
+    sections.forEach(section => {
+      observer.observe(section);
+    });
+  });
+</script>
+
+</body>
+</html>
